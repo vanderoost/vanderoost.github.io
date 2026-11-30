@@ -5,8 +5,8 @@
       "platforms": {
         "devto": {
           "id": "4700032",
-          "payload_hash": "ad3d168f62b7d5f7145759b3bc934a1608ef595e125cddfd9275cbc981c1f9cd",
-          "synced_at": "2026-09-21T18:17:10Z",
+          "payload_hash": "5c4013a20ed0cd70c29dbe47eec57b067913059c69eda34939fe828f17b85da8",
+          "synced_at": "2026-11-30T15:30:20Z",
           "url": "https://dev.to/vanderoost/the-7-levels-of-highly-effective-makefiles-758"
         }
       }
@@ -16,8 +16,8 @@
       "platforms": {
         "devto": {
           "id": "4699963",
-          "payload_hash": "c155b513ff6014976c4667ab3ff9d6a154d68bd303de5548e56582949fc55a71",
-          "synced_at": "2026-11-07T22:17:16Z",
+          "payload_hash": "4def82b03aa648e90111f81125241857099d783dfd4ec9adea87a3e0b90dfdc5",
+          "synced_at": "2026-11-30T15:30:21Z",
           "url": "https://dev.to/vanderoost/plotting-histograms-in-the-terminal-4hkg"
         }
       }
@@ -38,8 +38,8 @@
       "platforms": {
         "devto": {
           "id": "4742516",
-          "payload_hash": "6d0625aeb5fcab8de8993eaa9ec7da9594b81ce5315ea292d0f42fde8324be28",
-          "synced_at": "2026-11-07T22:17:17Z",
+          "payload_hash": "3dd73e0b9b9b49b5dd7aa4b6a32dd663b95c51b1db1894ae30ac9a586e733087",
+          "synced_at": "2026-11-30T15:30:22Z",
           "url": "https://dev.to/vanderoost/stop-using-rand-166a"
         }
       }
@@ -49,8 +49,8 @@
       "platforms": {
         "devto": {
           "id": "4787257",
-          "payload_hash": "c07bae14bb8ebe8021ab76849078e564b81bcb36f82eecdeebc88308fa914f97",
-          "synced_at": "2026-11-07T22:17:19Z",
+          "payload_hash": "f147fd44b6c44f5f7e683f3913029bed62080f6cf02aac291458b7f3227b3d3a",
+          "synced_at": "2026-11-30T15:30:22Z",
           "url": "https://dev.to/vanderoost/how-floats-work-2853"
         }
       }
@@ -60,8 +60,8 @@
       "platforms": {
         "devto": {
           "id": "4823372",
-          "payload_hash": "951b41966a80809d76a80a32b74b530d453d923678b584ae3ddd9ba6d4b54bf6",
-          "synced_at": "2026-10-09T12:41:29Z",
+          "payload_hash": "3f1bbab2e35531f19feed4470493550261843aca77dd392b7b89902650dcf434",
+          "synced_at": "2026-11-30T15:30:24Z",
           "url": "https://dev.to/vanderoost/generating-random-floats-1p1l"
         }
       }
@@ -71,8 +71,8 @@
       "platforms": {
         "devto": {
           "id": "4878342",
-          "payload_hash": "1cc2455f34a53b805f754c5d6b1106b32126290c1e0be6ee80f62dad07e4ff47",
-          "synced_at": "2026-11-07T22:17:20Z",
+          "payload_hash": "b90b0e8d6d2bca6150bec72dbc3fe8d582483a2b322877144464e8e81a1232a5",
+          "synced_at": "2026-11-30T15:30:24Z",
           "url": "https://dev.to/vanderoost/the-ziggurat-method-26jd"
         }
       }
@@ -82,8 +82,8 @@
       "platforms": {
         "devto": {
           "id": "4958333",
-          "payload_hash": "6601724e8e9aff933c3d1ead174ce3460e7069c793590b958f27eecaac56962b",
-          "synced_at": "2026-11-08T12:59:16Z",
+          "payload_hash": "7675c242c43907de5d59a1e919ad10597fab329142f27eb2bcfdf9d3515ad29d",
+          "synced_at": "2026-11-30T15:30:25Z",
           "url": "https://dev.to/vanderoost/writing-a-c-matrix-library-1o64"
         }
       }
@@ -93,8 +93,8 @@
       "platforms": {
         "devto": {
           "id": "4995890",
-          "payload_hash": "0955099a1184bc3bfd8c99293499fdc74fc287dab8ef4497034e45ab415c43ab",
-          "synced_at": "2026-11-08T12:59:18Z",
+          "payload_hash": "39c652491201a409ba2c1b8a890648972c9f5e118ecdd58b4e59534e19bbb147",
+          "synced_at": "2026-11-30T15:30:27Z",
           "url": "https://dev.to/vanderoost/writing-c-unit-tests-without-a-framework-277b"
         }
       }
