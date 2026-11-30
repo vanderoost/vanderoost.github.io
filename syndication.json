@@ -109,6 +109,17 @@
           "url": "https://dev.to/vanderoost/setting-up-macos-with-a-bash-one-liner-2hcd"
         }
       }
+    },
+    "2026-11-30_c-neural-network": {
+      "canonical_url": "https://vanderoost.com/articles/2026/11/30/coding-a-neural-network-in-c/",
+      "platforms": {
+        "devto": {
+          "id": "5154894",
+          "payload_hash": "e6b840d45704fb3e6881faed4e9a4fc1e880aaadab7132435af99a951ca52332",
+          "synced_at": "2026-11-30T22:59:16Z",
+          "url": "https://dev.to/vanderoost/coding-a-neural-network-in-c-2a41"
+        }
+      }
     }
   },
   "version": 1
