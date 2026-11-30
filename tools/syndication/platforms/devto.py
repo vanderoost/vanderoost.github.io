@@ -24,6 +24,18 @@ MAX_TAGS = 4
 # A backslash before ASCII punctuation: what CommonMark treats as an escape.
 MARKDOWN_ESCAPE = re.compile(r"\\[!-/:-@\[-`{-~]")
 
+# Backslash-punctuation commands that KaTeX also knows by a letters-only name.
+KATEX_WORDS = {
+    r"\,": r"\thinspace ",
+    r"\:": r"\medspace ",
+    r"\>": r"\medspace ",
+    r"\;": r"\thickspace ",
+    r"\!": r"\negthinspace ",
+    r"\{": r"\lbrace ",
+    r"\}": r"\rbrace ",
+    r"\|": r"\Vert ",
+}
+
 
 def _katex(tex: str, inline: bool = False) -> str:
     """Forem's math is a Liquid block tag; it does not read $$ or $."""
@@ -36,7 +48,11 @@ def _katex(tex: str, inline: bool = False) -> str:
     # the row break \\ arrives as a lone \ and a matrix collapses into one row.
     # \cr is KaTeX's other row break, with no punctuation to escape.
     tex = re.sub(r"\\\\\s*", r"\\cr ", tex)
-    # Any other backslash-punctuation (\{, \, \! ...) would be eaten the same
+    # Spacing and delimiter shorthands have spelled-out KaTeX equivalents
+    # with no punctuation, so swap those in. The trailing space keeps the
+    # command name from running into a letter that follows it.
+    tex = re.sub(r"\\[,:>;!{}|]", lambda m: KATEX_WORDS[m.group(0)], tex)
+    # Any other backslash-punctuation (\%, \_, \# ...) would be eaten the same
     # way; refuse it rather than publish a formula that renders wrong.
     if escaped := MARKDOWN_ESCAPE.search(tex):
         raise TransformError(

@@ -18,6 +18,8 @@ links:
 
 # Coding a neural network in C
 
+![Writing a Neural Network from Scratch in C](youtube:hjokQB7zO5Y)
+
 Neural networks are the backbone of every state-of-the-art use case of AI at the moment.
 Let's see how they work by writing one from scratch in C.
 
