@@ -1,13 +1,19 @@
 ---
-date: 2026-11-20T12:00:00
+date: 2026-11-30T12:00:00
 authors:
   - richard
 categories:
-  - Tutorials
   - Machine Learning
 tags:
   - C
-draft: true
+  - From scratch
+  - Neural networks
+  - Linear algebra
+links:
+  - mat.c on GitHub: https://github.com/vanderoost/mat.c
+  - rng.c on GitHub: https://github.com/vanderoost/rng.c
+  - articles/posts/2026-10-30_c-matrix-library/index.md
+  - articles/posts/2026-10-16_ziggurat-method/index.md
 ---
 
 # Coding a neural network in C

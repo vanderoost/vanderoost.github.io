@@ -5,10 +5,10 @@ authors:
 description: Unit testing in C without a framework. Plain C files, assert, a Makefile target and a 20-line bash script.
 slug: c-unit-testing-without-a-framework
 categories:
-  - Tutorials
+  - C programming
 tags:
   - C
-  - From scratch
+  - Testing
 links:
   - mat.c on GitHub: https://github.com/vanderoost/mat.c
   - articles/posts/2026-10-30_c-matrix-library/index.md

@@ -140,7 +140,7 @@ plugins:
       categories: true
       categories_allowed:
         - Automation
-        - Tutorials
+        - C programming
         - Machine Learning
   - tags
   - rss:

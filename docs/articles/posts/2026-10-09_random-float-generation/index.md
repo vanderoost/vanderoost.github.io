@@ -4,10 +4,12 @@ authors:
   - richard
 slug: better-random-floats
 categories:
-  - Tutorials
+  - C programming
 tags:
   - C
   - From scratch
+  - Random numbers
+  - Floating point
 links:
   - articles/posts/2026-09-14_stop-using-rand/index.md
   - articles/posts/2026-10-02_how-floats-work/index.md

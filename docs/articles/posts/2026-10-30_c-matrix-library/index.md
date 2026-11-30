@@ -4,10 +4,11 @@ authors:
   - richard
 slug: c-matrix-library-from-scratch
 categories:
-  - Tutorials
+  - C programming
 tags:
   - C
   - From scratch
+  - Linear algebra
 links:
   - mat.c on Github: https://github.com/vanderoost/mat.c
   - articles/posts/2026-09-14_stop-using-rand/index.md

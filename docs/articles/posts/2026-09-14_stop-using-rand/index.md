@@ -4,10 +4,11 @@ authors:
   - richard
 slug: stop-using-rand
 categories:
-  - Tutorials
+  - C programming
 tags:
   - C
   - From scratch
+  - Random numbers
 ---
 
 # Stop using `rand()`

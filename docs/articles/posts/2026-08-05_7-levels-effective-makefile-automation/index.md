@@ -6,10 +6,9 @@ description: Learn how to write a full-on Makefile from scratch to automate buil
 slug: levels-of-effective-makefile-cheatsheet
 categories:
   - Automation
-  - Tutorials
 tags:
   - C
-  - From scratch
+  - Make
 links:
   - C Makefile template on Github: https://github.com/vanderoost/c-makefile-template
 ---

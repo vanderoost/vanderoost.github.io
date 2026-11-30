@@ -6,7 +6,7 @@ authors:
   - richard
 slug: why-company-ai-projects-fail
 categories:
-  - Automation
+  - Machine Learning
 tags:
   - AI
 ---

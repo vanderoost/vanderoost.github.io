@@ -4,10 +4,11 @@ authors:
   - richard
 slug: how-floats-work
 categories:
-  - Tutorials
+  - C programming
 tags:
   - C
   - From scratch
+  - Floating point
 ---
 
 # Hacking floats to learn how they work

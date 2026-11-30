@@ -3,10 +3,12 @@ date: 2026-12-01T12:00:00
 authors:
   - richard
 categories:
-  - Tutorials
   - Machine Learning
 tags:
   - C
+  - From scratch
+  - Neural networks
+  - Linear algebra
 draft: true
 ---
 

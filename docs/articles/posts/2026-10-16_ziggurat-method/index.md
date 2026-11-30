@@ -4,10 +4,11 @@ authors:
   - richard
 slug: ziggurat-method-for-gaussian-rng
 categories:
-  - Tutorials
+  - C programming
 tags:
   - C
   - From scratch
+  - Random numbers
 links:
   - rng.c on Github: https://github.com/vanderoost/rng.c
   - articles/posts/2026-09-14_stop-using-rand/index.md

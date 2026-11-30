@@ -5,10 +5,11 @@ authors:
 slug: histogram-plotting-in-the-terminal
 description: A simple C library for plotting histograms in the terminal.
 categories:
-  - Tutorials
+  - C programming
 tags:
   - C
   - From scratch
+  - Terminal
 links:
   - articles/posts/2026-08-05_7-levels-effective-makefile-automation/index.md
   - plt.c on Github: https://github.com/vanderoost/plt.c

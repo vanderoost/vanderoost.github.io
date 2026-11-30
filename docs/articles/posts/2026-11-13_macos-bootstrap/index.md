@@ -6,7 +6,6 @@ description: Setting up a brand new Mac from scratch with a single bash one-line
 slug: automated-macos-setup-bash-script
 categories:
   - Automation
-  - Tutorials
 tags:
   - macOS
   - Bash
