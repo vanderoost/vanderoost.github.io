@@ -19,6 +19,9 @@ cross-posts receive. The body is YAML, with the keys in KEYS:
             from math in scope, x as the variable and ** for powers
     csv     a file of x,y rows in the post folder, or a list of them, for data
             points rather than a function: a loss per epoch, say
+    points  data drawn as separate dots instead of a line, for a scatter of
+            samples: inline as [[x, y], ...], or a csv file name or a list
+            of them, read like csv:
     x, y    the visible range, as [min, max]
     xstep, ystep    tick spacing; picked automatically when left out
     xlabel, ylabel  axis names, "x" and "y" unless given
@@ -54,7 +57,8 @@ WIDTH, HEIGHT = 560, 320
 FONT = 'font-family="Ubuntu, sans-serif" font-size="14"'
 SAMPLES = 400
 
-KEYS = {"f", "csv", "x", "y", "xstep", "ystep", "xlabel", "ylabel"}
+KEYS = {"f", "csv", "points", "x", "y", "xstep", "ystep", "xlabel", "ylabel"}
+DOT_RADIUS = 4
 
 # Tokyo Night, like the code blocks and console colors: --rvo-plot-* is set
 # per color scheme in stylesheets/tokens.css, and the fallback after the comma is the Day
@@ -100,9 +104,28 @@ def parse(text: str) -> dict:
             and value[0] < value[1]
         ):
             raise PlotError(f"{key}: needs a range like [-6, 6], got {value!r}")
-    if "f" not in spec and "csv" not in spec:
-        raise PlotError("nothing to plot: give f: or csv:")
+    if not {"f", "csv", "points"} & set(spec):
+        raise PlotError("nothing to plot: give f:, csv: or points:")
     return spec
+
+
+def _is_point(value) -> bool:
+    return (
+        isinstance(value, list)
+        and len(value) == 2
+        and all(isinstance(v, (int, float)) for v in value)
+    )
+
+
+def scatter(value, folder: Path) -> list[list[tuple[float, float]]]:
+    """The dot series of points:, inline pairs or csv files."""
+    if value is None:
+        return []
+    if isinstance(value, list) and value and isinstance(value[0], list):
+        if not all(_is_point(p) for p in value):
+            raise PlotError(f"points: needs [x, y] pairs, got {value!r}")
+        return [[(float(x), float(y)) for x, y in value]]
+    return [read_csv(folder / name) for name in _many(value)]
 
 
 def _many(value) -> list[str]:
@@ -186,6 +209,7 @@ def render(spec: dict, folder: Path) -> str:
 
     series = [sample(e, x0, x1) for e in _many(spec.get("f"))]
     series += [read_csv(folder / name) for name in _many(spec.get("csv"))]
+    dots = scatter(spec.get("points"), folder)
 
     # A clipPath id is global to the page the SVG is inlined into, so each
     # plot needs its own, or two plots on one page would share one clip.
@@ -258,6 +282,15 @@ def render(spec: dict, folder: Path) -> str:
             f'fill="none" stroke-linecap="round" stroke-linejoin="round" '
             f'clip-path="url(#{clip})"/>'
         )
+
+    # Dots take the colors after the lines, so a fit and its data differ.
+    for index, points in enumerate(dots, start=len(series)):
+        color = SERIES[index % len(SERIES)]
+        circles = "".join(
+            f'<circle cx="{sx(x):.1f}" cy="{sy(y):.1f}" r="{DOT_RADIUS}"/>'
+            for x, y in points
+        )
+        out.append(f'<g fill="{color}" clip-path="url(#{clip})">{circles}</g>')
 
     out.append("</svg>")
     return "\n".join(out) + "\n"
