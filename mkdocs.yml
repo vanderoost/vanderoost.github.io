@@ -77,7 +77,10 @@ extra:
   analytics:
     provider: posthog
     key: "phc_CKwY75etnTv2EcHr4zLXNWKMKfojp5xKP8MQ2AJN8YZd"
-    api_host: https://eu.i.posthog.com
+    # Managed reverse proxy (CNAME at Namecheap), so ad blockers don't drop
+    # events. ui_host points PostHog's own links back at the real app.
+    api_host: https://p.vanderoost.com
+    ui_host: https://eu.posthog.com
   kit:
     form_id: 9960727
   social:
