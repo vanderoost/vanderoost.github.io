@@ -115,8 +115,8 @@
       "platforms": {
         "devto": {
           "id": "5154894",
-          "payload_hash": "e6b840d45704fb3e6881faed4e9a4fc1e880aaadab7132435af99a951ca52332",
-          "synced_at": "2026-11-30T22:59:16Z",
+          "payload_hash": "0911439718902109e79296d8df8f78da785c03e4619f3c917adb9cafc8718bda",
+          "synced_at": "2026-12-05T14:51:18Z",
           "url": "https://dev.to/vanderoost/coding-a-neural-network-in-c-2a41"
         }
       }
