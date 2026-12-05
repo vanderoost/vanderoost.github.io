@@ -874,7 +874,7 @@ here. So it would be weird to expect anything good.
 
 So what now?
 
-We need to fit our function to the training data. Find a way to tune these weights into something that makes
-the network perform well.
+We need to fit our function to the training data. Find a way to tune these weights into
+something that makes the network perform well.
 
 How? Stay tuned for the next part :)

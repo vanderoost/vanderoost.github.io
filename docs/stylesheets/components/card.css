@@ -9,7 +9,7 @@
   background: var(--rvo-surface-bg);
   border: none;
   border-radius: var(--rvo-radius-lg);
-  padding: 1.2rem 1.4rem;
+  padding: 1.2rem;
 }
 .md-typeset .grid.cards > ul > li:is(:hover, :focus-within),
 .md-typeset .grid.cards > ol > li:is(:hover, :focus-within),

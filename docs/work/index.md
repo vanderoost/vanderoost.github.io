@@ -9,33 +9,34 @@ subscribe: true
 
 # Work with me
 
-There are two ways to work with me, depending on who you are:
+I currently offer these services:
 
 <div class="grid cards" markdown>
 
--   **Consulting / company projects**
+-   **Company projects**
 
     ---
 
     If you need help with an automation project for your company, let's discuss your
-    challenges and see if there's a good fit.
+    challenge and see if I can help.
 
-    **Free 30-minute intro call**
+    (Only for company projects)
+
+    **30 minute intro call**
     { .rvo-card-bottom }
 
     [Book an intro call :material-arrow-top-right:](/intro-call/){ .md-button .md-button--primary }
 
--   **1:1 help / coaching**
+-   **Personal consulting video calls**
 
     ---
 
-    A focused 60-minute video call. Bring your code or questions. Programming help, or
-    getting unstuck on a project.
+    A 60 minute personal video call for technical discussions. Bring your code or
+    questions. Programming help, or getting unstuck on a project.
 
-    **Refund guarantee**: If I can't help you or it's not a good fit, you get your money
-    back.
+    **Refund guarantee**: If it's not a good fit, you get your money back.
 
-    **€90 / 60 minutes**
+    **€95 / 60 minutes**
     { .rvo-card-bottom }
 
     [Book a paid call :material-arrow-top-right:](/paid-call/){ .md-button .md-button--secondary }
