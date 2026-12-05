@@ -72,6 +72,12 @@ theme:
 
 extra:
   generator: false
+  # PostHog, see overrides/partials/integrations/analytics/posthog.html.
+  # The phc_ project key is meant to be public; leave it empty to disable.
+  analytics:
+    provider: posthog
+    key: "phc_CKwY75etnTv2EcHr4zLXNWKMKfojp5xKP8MQ2AJN8YZd"
+    api_host: https://eu.i.posthog.com
   kit:
     form_id: 9960727
   social:

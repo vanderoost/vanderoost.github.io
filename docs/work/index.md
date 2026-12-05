@@ -9,7 +9,7 @@ subscribe: true
 
 # Work with me
 
-I currently offer these services:
+I currently offer two services:
 
 <div class="grid cards" markdown>
 
