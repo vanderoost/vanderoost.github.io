@@ -20,27 +20,28 @@ links:
 
 ![Writing a Neural Network from Scratch in C](youtube:hjokQB7zO5Y)
 
-Neural networks are the backbone of every state-of-the-art use case of AI at the moment.
-Let's see how they work by writing one from scratch in C.
+Neural networks are the backbone of all the state-of-the-art use cases of AI at the
+moment. Let's see how they work by writing one from scratch in C.
 
 <!-- more -->
 
-## Mathematical functions
+## Just math functions
 
-From the outside, a neural network is basically a function like $f(x) = y$ that takes an
-input $x$ and spits out $y$. And under the hood, there's just a bunch of math going on,
-so there's nothing magical about them.
+From the outside, a neural network is just a function like $f(x) = y$ that takes an
+input $x$ and spits out $y$. And under the hood, there's a bunch of math going on,
+nothing crazy. So there's nothing magical about neural networks, it's just math.
 
-The $x$ and $y$ could be single numbers, but they can also be arrays of numbers
-(vectors, matrices, etc.)
+The values $x$ and $y$ in this function could be single numbers, but they can also be
+arrays of numbers (vectors, matrices, etc.)
 
-Take this function for example:
+Let's start slow with an example where $x$ and $y$ are single numbers (scalars). Take
+this function for example:
 
 $$
 f(x) = ax
 $$
 
-Assuming that $x$ and $y$ are single numbers (scalars), the function describes a
+This function maps $x$ to $y$ in a linear way, so if you plot it, it looks like a
 straight line:
 
 ```plot title="Plot of a straight line with one parameter"
@@ -52,27 +53,35 @@ ystep: 1
 ylabel: f(x)
 ```
 
-The parameter $a$ can be used to adjust the slope of the line. We can turn it into a
-mini neural network like this:
+The value $a$ is the *parameter* of the function. It can be used to adjust the slope of
+the line. We could describe this function as a mini neural network like this:
 
 ![Mini neural network](drawing:mini-neural-network.svg)
 
 It's a bit wild to call this a neural network, but technically it is. And this is about
 as small as they get.
 
-The circles are the artificial **neurons**, the line that connects them is the
-artificial "synapse" if you will, but we can just call it a **connection** to keep it
-simple. The connection always has a certain "strength" or **weight** assigned to it, $a$
-in this example. The weights of the connections are the parameters of the math function
-that can be tuned.
+So what's going on in this drawing? The circles are the artificial **neurons**, the line
+that connects them is the artificial "synapse" if you will, but we can just call it a
+**connection** to keep it simple.
+
+The connection always has a certain "strength" or **weight** assigned to it, $a$ in this
+example. The weights of the connections are the *parameters* of the math function that
+can be tuned.
+
+So when we talk about *training* a neural network next, we're looking to tune the
+parameters in such a way that the network (or function) maps our $x$ to $y$ in the right
+way.
 
 ## Training
 
 Neural networks have to be "trained" before they become useful. Training a neural
-network is like choosing a function you want to fit through some data points and finding
-the right parameters that make it fit well to the data.
+network is like fitting a math function through some data points by picking the right
+parameters that make it fit well to the data.
 
-So in order to train a neural network, we need some training data, or training examples.
+So in case of neural networks this means: finding the right *weights*.
+
+In order to train a neural network, we need some training data, or training examples.
 Then we mess around with the weights, and try to find the best set of weights that fit
 the training data well.
 
@@ -91,8 +100,9 @@ ylabel: f(x)
 
 For this simple example, finding the right $a$ is easy, and using a neural network is
 unnecessary. But if you want to model something way more complicated, with not a single
-$a$ parameter but parameters in the thousands, millions or more, neural networks offer a
-very elegant way of finding the right values for those parameters. We'll get to this.
+$a$ parameter but parameters in the thousands, millions or beyond, neural networks are a
+very elegant framework for finding the right values for those parameters. We'll get to
+this.
 
 ## Multiple incoming connections
 
@@ -100,18 +110,20 @@ Going back to our mini neural network:
 
 ![Mini neural network](drawing:mini-neural-network.svg)
 
-The calculation works by taking the value of the first neuron $x$, multiplying it by
-the connection weight $a$, and then collecting the resulting value at the last neuron
-$y$.
+The calculation works by taking the value of the first neuron $x$, multiplying it by the
+connection weight $a$, and then collecting the resulting value at the last neuron $y$.
+That's how we get to $y = ax$.
 
-What happens if multiple neurons are connected to $y$? We take the sum of all incoming values.
+But what happens if multiple neurons are connected to $y$? It's quite simple: we take
+the sum of all incoming values.
 
-So if we add a new constant neuron with a value of 1, and a connection with a weight $b$
-we get this:
+So before turning $x$ into a vector, we'll just add a new constant neuron with a value
+of 1. This neuron connects to the output neuron $y$ through a second connection with
+corresponding weight $b$:
 
 ![Neural network with bias](drawing:neural-network-bias.svg)
 
-This extra $1$ node allows us to simply add a constant $b$ to the final output.
+This extra $1$ neuron allows us to simply add a constant $b$ to the final output.
 
 So with that, we can model a function like this:
 
@@ -119,11 +131,11 @@ $$
 f(x) = ax + b
 $$
 
-The input of the function is still $x$, but we now have more *parameters*: $a$ and $b$.
-These parameters allow us to change the function and fit it to some data points.
+The input of the function is still $x$, but the function now has two *parameters*: $a$
+and $b$.
 
-This extra $b$ parameter is useful in case our data points are shifted up / down. It
-gives us more freedom to find the perfect line through these data points:
+This new $b$ parameter is useful in case our data points are shifted up / down (or
+biased). It gives us more freedom to find the perfect line through these data points:
 
 ```plot title="A line fitted through data points with extra bias parameter"
 f: 0.5 * x + 1
@@ -135,29 +147,30 @@ ystep: 1
 ylabel: f(x)
 ```
 
-This ability to shift the value around by a constant is very important in neural
-networks; we call this *bias*.
+This ability to shift the value of a neuron by a constant is very important in neural
+networks. We'll call it *bias*. The constant $1$ neuron will be called a *bias neuron*
+from this point forward.
 
 ## Activation functions
 
-One final piece we need is the concept of an *activation function*. This is a function
-that belongs to a neuron and maps the incoming value to the final output of the neuron.
+One final piece we need is the concept of an *activation function*. You can imagine this
+being a function that lives inside a neuron, and maps its incoming value to the final
+output of the neuron.
 
-Instead of just summing up all incoming values like we did before, we pass this sum
-through a function to calculate what's called the *activation* of the neuron.
+So instead of just summing up all incoming values like we did before, we pass this sum
+through a function first, to calculate what's called the *activation* of the neuron.
 
-The reason it's called an *activation* function is because this mimics the concept of
-real neurons, which can be active (firing) or inactive.
+The reason it's called an *activation* function is because it mimics the concept of real
+neurons, which can be active (firing) or inactive.
 
 If you want to model interesting behaviour with a neural network, it turns out this
-activation function should be something non-linear.
+activation function is crucial, and should be non-linear.
 
-In the rest of this article, I will be using the *sigmoid* function as the activation
-function in all neurons. This is a very commonly used activation function. And once we
-get the basics, we can implement it in a way where it's easy to swap it out for other
-activation functions.
+In the rest of this article, I will be using *sigmoid* as the activation function in all
+neurons. This is a very common activation function in neural networks. And once we know
+how to implement it, it's fairly easy to swap it out for other activation functions.
 
-The sigmoid function squeezes every value between 0 and 1 in a smooth way:
+The sigmoid function squeezes its input between 0 and 1 in a smooth way:
 
 ```plot title="Plot of the sigmoid function"
 f: 1 / (1 + exp(-x))
@@ -185,7 +198,7 @@ float sigmoid(float x) {
 ```
 
 Note that I'm using `expf` which works with the 32-bit `float` type instead of the more
-natural-sounding `exp`, which would work on the 64-bit `double` type.
+natural-sounding `exp`, which works on the 64-bit `double` type.
 
 If we apply this to the last neuron of our mini neural network, the total neural
 network would become a function that looks like this:
@@ -194,9 +207,10 @@ $$
 f(x) = \sigma(ax + b) = \frac{1}{1 + e^{-(ax + b)}}
 $$
 
-I like using sigmoid, especially for the output layer of a neural network, because this
-way we always get a clean output between 0 and 1. This allows us to model problems in a
-"binary" way, where the input is just 0's and 1's, and the output is, too.
+So if the sigmoid is used as the activation function of a neuron, it will take the value
+of all incoming neurons, multiplied by the weights as input. This input can have a huge
+range depending on the amount of incoming neurons, the weights, etc. So it offers a nice
+way to "reset" the range of the values back to a clean $[0, 1]$.
 
 ## Layers of neurons
 
@@ -204,12 +218,12 @@ To create functions that can model more complex and interesting things, we just 
 bigger network by adding more neurons and connections.
 
 Instead of randomly throwing in more circles and connections, we're going to organise
-the neurons in vertical layers. We'll have an input layer on the left that corresponds
+the neurons in vertical layers. We'll have an *input layer* on the left that corresponds
 to the input $x$. It can be a single neuron for a single input number, or multiple
 neurons if $x$ is a vector.
 
-In the same way we'll have an output layer on the right that represents the $y$. If $y$
-is a single number, it's one neuron, but it can be multiple as well just like $x$.
+In the same way we'll have an *output layer* on the right that represents the $y$. If
+$y$ is a single number, it's one neuron, but it can be multiple as well just like $x$.
 
 With this layered approach, the input and output layers are mandatory, so we need at
 least two layers. In addition, we have some optional in-between layers. These are called
@@ -218,7 +232,7 @@ hidden layers because they never connect to the outside of the network:
 ![Neural network with hidden layer](drawing:neural-network-layers.svg)
 
 You usually want to have at least one hidden layer to be able to model some interesting
-behaviour with your network.
+behaviour with a neural network.
 
 Connections only go from neurons in one layer to neurons in the next layer. There
 are more exotic neural network architectures possible where we break this rule, but in
@@ -227,18 +241,18 @@ the rest of the article I'll assume connections only going from one layer to the
 Also, I'm going to assume that every neuron is connected with every neuron in the next
 layer. This is also known as a *fully connected* neural network. Again, this rule can
 definitely be broken, but for simplicity we'll stick to fully connected networks for the
-sake of fitting this into one article instead of a three-volume book series.
+sake of fitting this into one article instead of a trilogy of books.
 
 ## The hello world of neural nets
 
-Now that we have established all building blocks for a neural network, we're going to
-start with a simple toy example: a neural network that models the behaviour of the
-**XOR** (exclusive OR) operation.
+Now that we've seen the building blocks for a neural network, we're going to start with
+a simple toy example: a neural network that models the behaviour of the **XOR**
+(exclusive OR) operation.
 
 XOR is a binary operation, taking in two bits and spitting out one. It's similar to
 **OR**, except when both input bits are `true`, the output is `false`.
 
-This is the truth table of XOR and will be serving as our training data:
+This is the truth table of XOR, and it will be the training data for the network:
 
 | $x_1$ | $x_2$ | $y$ |
 | :---: | :---: | :-: |
@@ -281,12 +295,13 @@ int main(void) {
 }
 ```
 
-Now we have the input data in a 4&times;2 `Mat` matrix called `xs`, and the output
-data (or labels) in a 4&times;1 matrix `ys`.
+Now we have the input data in a $4 \times 2$ `Mat` matrix called `xs`, and the output
+data (or labels) in a $4 \times 1$ matrix `ys`.
 
 Since we use $x$ and $y$ to describe the training data, the value that the network
 actually spits out for a given $x$ needs a different name. In math notation we'll call
-it $\hat{y}$ and the goal is to get this as close as possible to $y$.
+it $\hat{y}$ and the goal is to tune the weights such that we get this value as close as
+possible to $y$.
 
 ## Architecture
 
@@ -316,10 +331,12 @@ we'll call $a$ (the number that comes out of a neuron). For the weights we'll us
 (the strength of a connection). And we need $z$, which is the sum of all the activations
 $a$ multiplied by the weights $w$ that are incoming into a neuron.
 
-"Sum" doesn't start with a $z$, but this is the convention of most of the literature.
+"Sum" doesn't start with a $z$, but this is the convention of most of the literature,
+and it feels natural to go from $a$ to $z$ through the weights $w$.
+
 Also, instead of $w$ for weights, $\theta$ (theta) is more commonly used for parameters.
-But I'm more of a programmer than a mathematician, so I prefer using $w$, which will
-translate better to a variable name like `w` in the code.
+But I'm more of a programmer than a mathematician, so I prefer calling it $w$, which
+translates better to C with a variable name `w`.
 
 This is what it looks like in the neural network sketch:
 
@@ -345,17 +362,17 @@ connects neuron $i$ on the left to neuron $j$ on the right.
 It's more conventional for the super- and subscripts to be swapped, but I prefer it this
 way because we can soon get rid of the superscripts altogether by vectorising the whole
 operation. And I think it looks cleaner to denote the index of a variable with a
-subscript instead of a superscript. As long as we're consistent with the notation, it'll
-work fine.
+subscript instead of a superscript.
+
+As long as we're consistent with the notation, it'll work fine.
 
 ## Forward pass
 
-The forward pass in the context of a neural network means we're simply evaluating the
-math function: passing in $x$ and calculating $\hat{y}$. (Remember, the regular
-$y$ is reserved for the training data.)
+The forward pass means we're simply evaluating the math function: passing in $x$ and
+calculating $\hat{y}$. (Remember, the regular $y$ is reserved for the training data.)
 
-We're simply taking the input $x$, and moving it through the network from left to right,
-step by step.
+We're simply taking the input $x$, and moving it forward through the network from left
+to right, step by step.
 
 The first step is setting the $a_0$'s to the value of $x$.
 
@@ -416,8 +433,11 @@ a_2^0 &= \sigma(z_1^0) \\
 \end{aligned}
 $$
 
-The first steps $a_0^0 = x^0$, and $a_0^1 = x^1$ are a bit silly; we just set $x$
-equal to the input layer's $a$. Same goes for $\hat{y}$ and $a$ in the output layer.
+Those first steps $a_0^0 = x^0$, and $a_0^1 = x^1$ are a bit silly; we just set $x$
+equal to the input layer's $a$. Same goes for $\hat{y}$ and $a$ in the output layer. But
+currently, $x$ can be considered the matrix of all training data, and $a$ is only one
+example we want to run through the network. So the distinction between the two is
+justified.
 
 $\hat{y}^0$ and $x$ are useful when looking at the neural network from the outside. But
 internally it's nice to stick to the convention of using $a$ for the activation of
@@ -428,7 +448,7 @@ neurons because it generalises well into a consistent pattern.
 You might have recognised that $w$ in a certain layer looks a lot like a matrix, and
 calculating $z$ from $a$ and $w$ looks a lot like a matrix multiplication.
 
-That's because it is :)
+That's because it is! :)
 
 Let's take the following two equations:
 
@@ -460,9 +480,9 @@ w_0^{1,0} & w_0^{1,1}
 \end{bmatrix}
 $$
 
-This weight matrix holds all the connections between two layers of neurons. Assume the
-number of neurons in the left layer is $m$ and the number of neurons in the right layer
-is $n$, then the matrix will be of size $m \times n$.
+This weight matrix holds all the connections between two layers of neurons. Assume there
+are $m$ neurons in the left layer, and $n$ in the right layer. Then the matrix will be
+of size $m \times n$.
 
 And because of this property, the equations collapse down to a single matrix multiply:
 
@@ -475,9 +495,11 @@ the values of all neurons in layer 0, and $\mathbf{w}_0$ is a matrix of all weig
 layer 0.
 
 This takes care of calculating the $z$'s from $a$'s, which are now vectors, so we should
-start calling them $\vec{z}$'s and $\vec{a}$'s. What about calculating the next
-$\vec{a}$'s using the activation function sigmoid? This is just an element-wise sigmoid
-applied to the vector $\vec{z}$, and we can write it like this:
+start calling them $\vec{z}$'s and $\vec{a}$'s.
+
+What about calculating the next $\vec{a}$'s using the activation function sigmoid? This
+is just an element-wise sigmoid applied to the vector $\vec{z}$, and we can write it
+like this:
 
 $$
 \vec{a}_1 = \sigma(\vec{z}_0)
@@ -499,8 +521,8 @@ $$
 
 ## What about bias?
 
-If you've been asking this question, good job. I mentioned that bias is important, but
-so far, we haven't been using it at all in the XOR neural network.
+If you've been asking yourself this question, good call. I mentioned that bias is
+important, but so far, we haven't used it at all in the XOR neural network.
 
 I wanted to wait until we have a concise way to express the forward pass as vector
 operations first, before adding the concept of bias.
@@ -528,16 +550,19 @@ We'd just have a $b_L^n$ for every layer $L$ and neuron in that layer $n$.
 In vectorised form this would become another vector $\vec{b}_L$ per layer that has the
 same size as $\vec{z}_L$.
 
-But I want to propose a more elegant solution (in my opinion). We have all our neural
+But I want to propose a (in my opinion) more elegant solution. We have all our neural
 network parameters tucked away in the $\mathbf{w}_L$ matrices so nicely. What if we just
-add another row to this matrix (which happens to be the exact size we need) that
-holds the biases?
+add another row to this matrix (which happens to be the exact size we need) that holds
+the biases?
 
-We can do this by adding a single "imaginary" neuron on the previous layer. So every
-neuron layer gets a bias neuron, except the output layer, because it doesn't have a set
-of weights on its right. This neuron will always have the value of $1$. So the weights
-connected to this neuron will act like a constant bias added to the input of every
-neuron on the next layer:
+We can do this by adding a single "imaginary" neuron on the previous layer, the bias
+neuron. (we already talked about this when adding the $b$ to $f(x) = ax + b$.
+
+So every neuron layer gets a constant bias neuron, except the output layer. (Because it
+doesn't have a set of weights on its right)
+
+This neuron will always be a constant of $1$. So the weights connected to this neuron
+will act like a constant bias added to the input of every neuron on the next layer:
 
 ![Bias neurons](drawing:bias-neurons.svg)
 
@@ -583,15 +608,16 @@ $$
 
 But the cool thing is that we don't really have to give these bias weights in the
 last row any special treatment. We will just use them to calculate the $\vec{z}_0$
-vector like before; everything stays as is.
+vector like before, and everything still works.
 
-The matrix multiplication $\vec{z}_0 = \vec{a}_0 \mathbf{w}_0$ just works the same as
+The matrix multiplication $\vec{z}_0 = \vec{a}_0 \mathbf{w}_0$ also works the same as
 before, and all our forward pass equations remain the same.
 
 ## Batches
 
-Imagine a function like $f(x) = ax + b$. You typically just run one number $x$ through
-the function, and look at the output $y$ which is also one number.
+Imagine the function like $f(x) = ax + b$ again. You'd typically just run one number $x$
+through the function and calculate $y$ which is also one number. But what if you had a
+whole list (or training set) of numbers $x$ to calculate?
 
 In our XOR example, $\vec{x}$ is two numbers and $\vec{y}$ is one number. We've been
 assuming that we're just calculating one example at a time in our forward pass.
@@ -634,9 +660,9 @@ $$
 \mathbf{a}_1 = \sigma(\mathbf{z}_0) \\
 $$
 
-So vectorising didn't just buy us some simpler-looking equations; we can now run
-multiple training examples through the network in a single forward pass. These are the
-new equations. They barely change, but all the vectors are now matrices:
+So vectorising didn't just give us elegant equations. We can now run multiple training
+examples through the network in a single forward pass. These are the new equations. They
+barely change, but everything that used to be a vector is now a matrix:
 
 $$
 \begin{aligned}
@@ -648,7 +674,6 @@ $$
 \mathbf{\hat{y}} &= \mathbf{a}_2 \\
 \end{aligned}
 $$
-
 
 ## Forward pass in C
 
@@ -706,8 +731,8 @@ int main(void) {
 ```
 
 Note that the last step, setting $\vec{\hat{y}}$ equal to $\vec{a}_2$, is skipped. This
-is because it's kind of unnecessary, and we'll use matrix `a2` here as the network
-output.
+is because it's kind of unnecessary, and we'll use matrix `a2` here when we want to
+access the output of the network.
 
 Copying the `xs` into `a0` *is* useful however, because this allows us to add the bias
 neurons of 1. A second benefit is that it allows us to use a batch size that's smaller
@@ -745,14 +770,15 @@ well:
 ...
 ```
 
-I'm using a `mat_set` function here that sets all the elements of a matrix equal to a
-certain value. We only need the last column of the `a` matrices to be set to `1.0f` but
-this is just a quick way to get it done. And in the forward pass, the rest of `a0` and
-`a1` will be overwritten so it doesn't matter that it starts off as a matrix full of
-ones.
+I'm using a `mat_set` function here that sets *all* the elements of a matrix equal to a
+certain value. We only need the last column of the `a` matrices to be set to `1.0f`, but
+this is just a quick way to get it done.
+
+In the forward pass, the rest of `a0` and `a1` will be overwritten, so it doesn't matter
+that it starts off as a matrix full of ones.
 
 At the end, it could be useful to print the final output of the neural network. We have
-a `mat_print` in our toolbox so let's use that:
+a `mat_print` in our toolbox, so let's use that:
 
 ```c
 ...
@@ -843,6 +869,12 @@ Nowhere near the actual target:
   });
 ```
 
-But remember, the weights are literally random numbers here. So now, we need a way to
-tune these weights into something that makes the network perform well. How? Stay tuned
-for the next part :)
+But remember, the weights (the parameters of the function) are literally random numbers
+here. So it would be weird to expect anything good.
+
+So what now?
+
+We need to fit our function to the training data. Find a way to tune these weights into something that makes
+the network perform well.
+
+How? Stay tuned for the next part :)
