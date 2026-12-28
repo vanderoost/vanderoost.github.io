@@ -11,6 +11,7 @@ from __future__ import annotations
 import logging
 import os
 import re
+import time
 import urllib.error
 import urllib.request
 from dataclasses import dataclass
@@ -76,11 +77,19 @@ def configured(names: list[str], env=os.environ) -> list:
 
 # One HEAD per distinct URL per run. Posts share a cover image and articles
 # get re-checked across platforms, so without this the same file is fetched
-# half a dozen times.
-_checked: dict[str, str | None] = {}
+# half a dozen times. Only a live URL is remembered: one that is missing gets
+# asked again, because it may be the deploy that has not finished yet.
+_live: set[str] = set()
+
+# How often to ask again while waiting for a deploy. GitHub Pages serves with
+# max-age=600, so an edge that already answered 404 can keep doing so for up
+# to ten minutes; asking more often than this only spends requests.
+POLL_INTERVAL = 15
 
 
-def verify_assets(article: Article, root: Path, site_url: str) -> list[str]:
+def verify_assets(
+    article: Article, root: Path, site_url: str, *, wait: float = 0
+) -> list[str]:
     """Confirm every image is live before a platform fetches and caches it.
 
     dev.to and Hashnode fetch images at publish time and cache what they get,
@@ -93,17 +102,37 @@ def verify_assets(article: Article, root: Path, site_url: str) -> list[str]:
     the question -- the platform fetches from vanderoost.com, and a file that
     exists locally on an unmerged branch is exactly the case that looks fine
     here and breaks there.
+
+    `wait` is how many seconds to keep asking before giving up. The ci
+    workflow finishing only means gh-deploy pushed to gh-pages; GitHub then
+    publishes that in a job of its own, and the CDN catches up after that.
+    So in CI the first answer for a new post's images is routinely a 404 or
+    a 503, and the right response is to wait for the deploy, not to fail.
     """
-    missing = []
-    for match in ABSOLUTE_IMAGE.finditer(article.body):
-        url = match.group("url")
-        if not url.startswith(site_url):
-            continue
-        if url not in _checked:
-            _checked[url] = _head(url)
-        if _checked[url]:
-            missing.append(f"{url} ({_checked[url]})")
-    return missing
+    urls = [
+        match.group("url")
+        for match in ABSOLUTE_IMAGE.finditer(article.body)
+        if match.group("url").startswith(site_url)
+    ]
+    deadline = time.monotonic() + wait
+    while True:
+        missing = {}
+        for url in dict.fromkeys(urls):
+            if url in _live:
+                continue
+            reason = _head(url)
+            if reason is None:
+                _live.add(url)
+            else:
+                missing[url] = reason
+        if not missing or time.monotonic() + POLL_INTERVAL > deadline:
+            return [f"{url} ({reason})" for url, reason in missing.items()]
+        log.warning(
+            "%d image(s) not live yet, checking again in %ds",
+            len(missing),
+            POLL_INTERVAL,
+        )
+        time.sleep(POLL_INTERVAL)
 
 
 def _head(url: str) -> str | None:
@@ -169,6 +198,7 @@ def run(
     force: bool,
     published: bool,
     verify: bool,
+    asset_wait: float = 0,
 ) -> tuple[int, list[str]]:
     """Returns (number of changes, failures)."""
     changed, failures = 0, []
@@ -200,7 +230,11 @@ def run(
             # Checked even on a dry run: an image that is not live yet is the
             # thing most worth knowing before anything is published, and it
             # costs nothing to find out.
-            missing = verify_assets(plan.article, root, site_url) if verify else []
+            missing = (
+                verify_assets(plan.article, root, site_url, wait=asset_wait)
+                if verify
+                else []
+            )
             if missing:
                 failures.append(
                     f"{post.key} -> {adapter.name}: these are not live yet, so "

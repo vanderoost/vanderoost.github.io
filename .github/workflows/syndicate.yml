@@ -83,9 +83,14 @@ jobs:
           # through the dispatch form once the publication is on Pro.
           PLATFORM: ${{ inputs.platform || 'devto' }}
           DRY_RUN: ${{ inputs.dry_run && '--dry-run' || '' }}
+        # ci finishing means gh-deploy pushed to gh-pages, not that the site
+        # is live: GitHub publishes that in a separate "pages build and
+        # deployment" job, and the CDN may then hold a 404 for up to its
+        # max-age of ten minutes. So wait up to 15 minutes for new images
+        # instead of failing on the first 404.
         run: |
           uv run python -m tools.syndication sync \
-            --platform "$PLATFORM" $DRY_RUN
+            --platform "$PLATFORM" --asset-wait 900 $DRY_RUN
 
       # syndication.json is a cache, not the source of truth -- every adapter
       # can re-find its own post by canonical URL -- so a failed push costs one

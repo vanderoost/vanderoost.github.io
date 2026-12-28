@@ -108,6 +108,7 @@ def _sync(args) -> int:
         force=args.force,
         published=not args.remote_draft,
         verify=not args.skip_asset_check,
+        asset_wait=args.asset_wait,
     )
 
     if failures:
@@ -219,6 +220,14 @@ def build_parser() -> argparse.ArgumentParser:
         "--skip-asset-check",
         action="store_true",
         help="publish without checking that every image is live first",
+    )
+    sync.add_argument(
+        "--asset-wait",
+        type=float,
+        default=0,
+        metavar="SECONDS",
+        help="keep checking a missing image for this long, for a deploy that "
+        "has not gone live yet (default: fail at once)",
     )
     sync.set_defaults(run=_sync)
 
