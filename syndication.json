@@ -120,6 +120,17 @@
           "url": "https://dev.to/vanderoost/coding-a-neural-network-in-c-2a41"
         }
       }
+    },
+    "2026-12-25_neovim-config-for-c": {
+      "canonical_url": "https://vanderoost.com/articles/2026/12/25/configuring-ghostty-and-neovim-for-c-programming-in-2027/",
+      "platforms": {
+        "devto": {
+          "id": "5394749",
+          "payload_hash": "9f3d51820b8698b0ec762a42b0447e284e7aceca97b21a8c6e1916eff5553854",
+          "synced_at": "2026-12-28T12:37:14Z",
+          "url": "https://dev.to/vanderoost/configuring-ghostty-and-neovim-for-c-programming-in-2027-34p7"
+        }
+      }
     }
   },
   "version": 1
