@@ -444,8 +444,8 @@ done
 One thing `defaults` can't do is remap keys. For that, macOS has `hidutil`. I swap a
 couple of keys around:
 
-*   Caps Lock becomes Control
-*   Left Control becomes Escape
+*   ++caps-lock++ becomes ++ctrl++
+*   Left ++ctrl++ becomes ++esc++
 
 The catch is that a `hidutil` mapping is gone after a restart. So the script installs it
 as a launch agent, a little plist in `~/Library/LaunchAgents` that macOS runs at every
